@@ -9,18 +9,19 @@ from protocol import (
     validate_request,
 )
 from transport import Connection, Node
+import threading
 
-
-class ClientHadler:
-    def __init__(self, conn: Connection, readTimeout: float, sendTimeout: float):
+class ClientHandler:
+    def __init__(self, conn: Connection, readTimeout: float, sendTimeout: float, onFinish):
         self.__conn = conn
         self.__readTimeout = readTimeout
         self.__sendTimeout = sendTimeout
+        self.__onFinish = onFinish
 
-    def handle():
+    def handle(self):
         try:
             # 1. Читаем единственный запрос, ради которого accept() создал этот Connection
-            msg = self__.conn.recvMessage(self.readTimeout)
+            msg = self.__conn.recvMessage(self.__readTimeout)
 
             # 2. Проверяем и формируем ответ ("pong" или "error:...")
             reply = process_request(msg)
@@ -33,6 +34,7 @@ class ClientHadler:
             pass
         finally:
             # 4. Обязательно освобождаем слот клиента в сервере и закрываем Connection
+            self.__onFinish(self.__conn.client)
             self.__conn.close()
 
 
