@@ -52,6 +52,9 @@ ROLE_SERVER = "server"
 
 # --- Тайминги (секунды) и повторы -------------------------------------
 
+# --- Тайминги (секунды) и повторы -------------------------------------
+
+CONNECT_TIMEOUT = 5.0    # таймаут установки соединения (для TCP; в файловом транспорте не используется)
 READ_TIMEOUT = 5.0       # ожидание ответа (recvMessage)
 SEND_TIMEOUT = 5.0       # ожидание лока файла и записи (sendMessage)
 ACCEPT_TIMEOUT = 1.0     # ожидание нового клиента в Connection.accept
@@ -145,6 +148,10 @@ class UnknownCommandError(InvalidMessageError):
     """Корректное по формату, но неизвестное серверу сообщение."""
     code = "unknown_command"
 
+class ProtocolConnectionResetError(ProtocolError):
+    """Соединение сброшено/закрыто собеседником посреди обмена."""
+    code = "reset"
+    retryable = True
 
 class ProtocolVersionMismatchError(ProtocolError):
     """Версия протокола в кадре не поддерживается."""

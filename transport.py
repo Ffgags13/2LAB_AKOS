@@ -25,6 +25,7 @@ from protocol import (
     MESSAGE_TTL,
     ROLE_CLIENT,
     ROLE_SERVER,
+    READ_TIMEOUT,
     SEND_TIMEOUT,
     ConnectionClosedError,
     ProtocolError,
@@ -317,3 +318,12 @@ class GarbageCollector:
         self._stop_event.set()
         if self._thread is not None:
             self._thread.join(timeout=2.0)
+
+def send_message(self, msg: str, timeout: float = SEND_TIMEOUT) -> None:
+	return self.sendMessage(msg,timeout)
+
+def recv_message(self, timeout: float = READ_TIMEOUT) -> None:
+	return self.recvMessage(timeout)
+
+Connection.send_message = send_message
+Connection.recv_message = recv_message
